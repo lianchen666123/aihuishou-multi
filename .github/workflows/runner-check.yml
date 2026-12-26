@@ -1,0 +1,19 @@
+name: Runner check
+
+on:
+  workflow_dispatch:
+    inputs:
+      runner:
+        description: Runner label
+        required: true
+        default: ubuntu-latest
+
+jobs:
+  check:
+    runs-on: ${{ inputs.runner }}
+    steps:
+      - name: Show runner and Xcode
+        run: |
+          uname -a
+          sw_vers || true
+          xcodebuild -version || true
