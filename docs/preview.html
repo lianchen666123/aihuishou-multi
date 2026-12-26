@@ -1,0 +1,633 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=1920, initial-scale=1">
+<title>爱回收多开 · 界面设计预览</title>
+<style>
+  :root {
+    --ink: #18211C;
+    --ink-soft: #65716B;
+    --line: #E7E2D8;
+    --canvas: #F6F3EC;
+    --accent: #FF7A2F;
+    --accent-deep: #E95418;
+    --mint: #E4F3EB;
+    --warm: #FFF0DD;
+    --soft: #F1EEE7;
+  }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; width: 1920px; height: 1120px; overflow: hidden; }
+  body {
+    font-family: "Microsoft YaHei UI", "Microsoft YaHei", "PingFang SC", sans-serif;
+    color: #fff;
+    background: #111815;
+    -webkit-font-smoothing: antialiased;
+  }
+  svg { display: block; }
+  .board {
+    position: relative;
+    width: 100%;
+    height: 100%;
+    padding: 38px 96px 0;
+    background:
+      radial-gradient(ellipse 780px 520px at 8% 0%, rgba(255, 148, 62, .22), transparent 66%),
+      radial-gradient(ellipse 820px 600px at 100% 100%, rgba(66, 165, 121, .20), transparent 68%),
+      #111815;
+  }
+  .topline {
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    margin-bottom: 28px;
+  }
+  .board-title h1 {
+    margin: 0;
+    font-size: 38px;
+    font-weight: 800;
+    line-height: 1.15;
+    letter-spacing: .4px;
+  }
+  .board-title p {
+    margin: 9px 0 0;
+    color: rgba(244, 240, 231, .62);
+    font-size: 15.5px;
+    font-weight: 500;
+    letter-spacing: .4px;
+  }
+  .preview-badge {
+    color: rgba(255, 244, 225, .82);
+    background: rgba(255, 255, 255, .075);
+    border: 1px solid rgba(255, 255, 255, .12);
+    border-radius: 999px;
+    padding: 9px 15px;
+    font-size: 12.5px;
+    font-weight: 600;
+    letter-spacing: .4px;
+  }
+  .preview-badge span { opacity: .45; margin: 0 4px; }
+  .phones { display: flex; justify-content: center; align-items: flex-start; gap: 36px; }
+  .phone-col { display: flex; flex-direction: column; align-items: center; }
+  .phone {
+    width: 390px;
+    height: 844px;
+    position: relative;
+    border-radius: 48px;
+    overflow: hidden;
+    background: #fff;
+    box-shadow: 0 34px 70px rgba(0, 0, 0, .45), 0 0 0 1px rgba(255, 255, 255, .15);
+  }
+  .caption { margin-top: 20px; text-align: center; }
+  .caption .label {
+    color: #F4F0E7;
+    font-size: 15px;
+    font-weight: 600;
+    letter-spacing: .3px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 9px;
+  }
+  .caption .num { color: #FFB46B; font: 700 11.5px Consolas, monospace; letter-spacing: 1.2px; }
+  .caption small {
+    display: block;
+    margin-top: 6px;
+    color: rgba(244, 240, 231, .52);
+    font-size: 12px;
+    font-weight: 400;
+    letter-spacing: .25px;
+  }
+
+  /* Shared device chrome */
+  .screen { position: relative; width: 390px; height: 844px; overflow: hidden; }
+  .statusbar {
+    height: 54px;
+    flex: none;
+    position: relative;
+    z-index: 50;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 12px 26px 0;
+    color: var(--ink);
+  }
+  .statusbar.light { color: #fff; }
+  .statusbar .time { font-size: 14.5px; font-weight: 700; letter-spacing: .2px; min-width: 56px; }
+  .status-icons { display: flex; align-items: center; gap: 7px; height: 16px; }
+  .signal { display: flex; align-items: flex-end; gap: 2px; height: 12px; }
+  .signal i { display: block; width: 3px; border-radius: 1.4px; background: currentColor; }
+  .signal i:nth-child(1) { height: 4px; }
+  .signal i:nth-child(2) { height: 6px; }
+  .signal i:nth-child(3) { height: 8.5px; }
+  .signal i:nth-child(4) { height: 11px; }
+  .battery { width: 24px; height: 12px; position: relative; border: 1.5px solid currentColor; border-radius: 3.5px; opacity: .95; }
+  .battery::before { content: ""; position: absolute; left: 1.5px; top: 1.5px; bottom: 1.5px; width: 16px; border-radius: 1.5px; background: currentColor; }
+  .battery::after { content: ""; position: absolute; right: -4px; top: 3px; width: 2px; height: 4px; border-radius: 0 2px 2px 0; background: currentColor; }
+  .island { position: absolute; left: 50%; top: 11px; transform: translateX(-50%); width: 106px; height: 32px; border-radius: 20px; background: #070B09; }
+  .home-ind { position: absolute; left: 50%; bottom: 8px; transform: translateX(-50%); width: 134px; height: 5px; border-radius: 3px; background: rgba(24, 33, 28, .82); z-index: 60; }
+  .home-ind.light { background: rgba(255, 255, 255, .88); }
+
+  /* 01 — Home */
+  .home {
+    display: flex;
+    flex-direction: column;
+    background: var(--canvas);
+  }
+  .home::before, .result::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background:
+      radial-gradient(ellipse 430px 390px at 105% -5%, rgba(255, 209, 139, .50), transparent 65%),
+      radial-gradient(ellipse 380px 360px at -10% 106%, rgba(189, 230, 207, .36), transparent 65%);
+    pointer-events: none;
+  }
+  .home-content { flex: 1; position: relative; z-index: 2; display: flex; flex-direction: column; padding: 6px 20px 0; }
+  .topbar { height: 40px; display: flex; align-items: center; gap: 10px; }
+  .brand-icon { width: 40px; height: 40px; border-radius: 11px; object-fit: cover; box-shadow: 0 5px 12px rgba(0, 0, 0, .13); }
+  .brand-name { color: var(--ink); font-size: 16px; font-weight: 800; line-height: 1.12; }
+  .brand-sub { color: var(--ink-soft); font-size: 11px; font-weight: 500; margin-top: 2px; }
+  .new-pill { margin-left: auto; height: 38px; padding: 0 14px; display: flex; align-items: center; gap: 5px; border-radius: 19px; background: var(--ink); color: #fff; font-size: 13.5px; font-weight: 700; }
+  .new-pill .plus { font-size: 19px; font-weight: 400; line-height: 1; margin-top: -2px; }
+  .home-title { margin-top: 16px; }
+  .home-title h1 { margin: 0; color: var(--ink); font-size: 36px; font-weight: 800; line-height: 1.15; letter-spacing: .2px; }
+  .home-title p { margin: 8px 0 0; color: var(--ink-soft); font-size: 15px; font-weight: 500; line-height: 1.45; }
+  .privacy { margin-top: 16px; padding: 11px 12px; display: flex; align-items: center; gap: 12px; border-radius: 20px; background: rgba(255, 255, 255, .76); border: 1px solid rgba(255, 255, 255, .95); }
+  .privacy-icon { width: 38px; height: 38px; flex: none; display: flex; align-items: center; justify-content: center; border-radius: 12px; background: var(--mint); color: #227A5A; }
+  .privacy-icon svg { width: 21px; height: 21px; }
+  .privacy b { display: block; color: var(--ink); font-size: 14px; font-weight: 700; line-height: 1.2; }
+  .privacy span { display: block; margin-top: 3px; color: var(--ink-soft); font-size: 12.5px; font-weight: 500; line-height: 1.3; white-space: nowrap; }
+  .section-head { height: 26px; margin-top: 15px; display: flex; align-items: center; justify-content: space-between; }
+  .section-head b { color: var(--ink); font-size: 21px; font-weight: 700; line-height: 1; }
+  .count-chip { padding: 5px 10px; border-radius: 999px; background: rgba(255, 255, 255, .82); color: var(--ink-soft); font-size: 12px; font-weight: 600; line-height: 1; }
+  .account-card { position: relative; height: 146px; margin-top: 11px; padding: 15px 16px; display: flex; flex-direction: column; justify-content: space-between; border-radius: 26px; background: #fff; box-shadow: 0 8px 22px rgba(30, 28, 20, .065); }
+  .account-card + .account-card { margin-top: 12px; }
+  .card-top { display: flex; align-items: center; gap: 12px; }
+  .avatar { width: 50px; height: 50px; flex: none; border-radius: 16px; display: flex; align-items: center; justify-content: center; color: #fff; }
+  .avatar svg { width: 23px; height: 23px; }
+  .avatar.sunrise { background: linear-gradient(135deg, #FFC657, #FF8A2F); box-shadow: 0 6px 12px rgba(255, 138, 47, .22); }
+  .avatar.mint { background: linear-gradient(135deg, #78DBB6, #2BAE87); box-shadow: 0 6px 12px rgba(43, 174, 135, .22); }
+  .account-name { color: var(--ink); font-size: 18.5px; font-weight: 700; line-height: 1.2; }
+  .last-opened { margin-top: 5px; color: var(--ink-soft); font-size: 12.5px; font-weight: 500; line-height: 1.2; }
+  .more-dots { position: absolute; top: 14px; right: 14px; width: 32px; height: 32px; border-radius: 50%; background: var(--soft); display: flex; align-items: center; justify-content: center; gap: 2.5px; }
+  .more-dots i { width: 3px; height: 3px; border-radius: 50%; background: var(--ink); }
+  .card-bottom { display: flex; align-items: center; color: var(--ink-soft); font-size: 11.5px; font-weight: 600; line-height: 1.2; }
+  .independent { display: flex; align-items: center; gap: 5px; white-space: nowrap; }
+  .independent svg { width: 11px; height: 11px; flex: none; }
+  .dotsep { margin: 0 6px; opacity: .6; font-weight: 800; }
+  .host { font-weight: 500; white-space: nowrap; }
+  .go-circle { margin-left: auto; width: 28px; height: 28px; flex: none; border-radius: 50%; background: var(--soft); display: flex; align-items: center; justify-content: center; color: var(--ink); }
+  .go-circle svg { width: 13px; height: 13px; }
+  .add-card { height: 104px; margin-top: 12px; padding: 0 18px; display: flex; align-items: center; gap: 14px; border-radius: 26px; background: rgba(255, 255, 255, .40); border: 1.5px dashed rgba(24, 33, 28, .20); }
+  .add-plus { width: 42px; height: 42px; flex: none; border-radius: 50%; background: var(--ink); color: #fff; font-size: 25px; font-weight: 300; line-height: 1; display: flex; align-items: center; justify-content: center; padding-bottom: 2px; }
+  .add-text b { display: block; color: var(--ink); font-size: 16.5px; font-weight: 700; line-height: 1.25; }
+  .add-text span { display: block; margin-top: 3px; color: var(--ink-soft); font-size: 12.5px; font-weight: 500; line-height: 1.45; }
+  .home-foot { margin-top: 13px; text-align: center; color: rgba(101, 113, 107, .9); font-size: 11.5px; font-weight: 500; line-height: 1.5; white-space: nowrap; }
+
+  /* 02 — Browser */
+  .browser { display: flex; flex-direction: column; background: var(--canvas); }
+  .browser-top { flex: none; padding: 4px 14px 9px; display: flex; flex-direction: column; gap: 10px; background: var(--canvas); }
+  .browser-row { height: 36px; display: flex; align-items: center; gap: 8px; }
+  .back-account { flex: 1; height: 36px; display: flex; align-items: center; gap: 3px; color: var(--ink); font-size: 14.5px; font-weight: 600; }
+  .back-account svg { width: 12px; height: 12px; }
+  .account-chip { flex: none; height: 34px; max-width: 220px; padding: 0 12px; display: flex; align-items: center; gap: 7px; border-radius: 17px; background: #fff; border: 1px solid var(--line); color: var(--ink); font-size: 14.5px; font-weight: 700; }
+  .chip-dot { width: 11px; height: 11px; flex: none; border-radius: 50%; background: linear-gradient(135deg, #FFC657, #FF8A2F); }
+  .account-chip svg { width: 9px; height: 9px; color: var(--ink-soft); }
+  .menu-holder { flex: 1; display: flex; justify-content: flex-end; }
+  .menu-circle { width: 36px; height: 36px; border-radius: 50%; background: #fff; border: 1px solid var(--line); display: flex; align-items: center; justify-content: center; gap: 3px; }
+  .menu-circle i { width: 3.3px; height: 3.3px; border-radius: 50%; background: var(--ink); }
+  .addressbar { height: 40px; padding: 0 7px 0 12px; display: flex; align-items: center; gap: 8px; border-radius: 15px; background: #fff; border: 1px solid var(--line); }
+  .addressbar .lock { width: 11px; height: 11px; flex: none; color: var(--ink-soft); }
+  .addressbar .url { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; color: var(--ink); font-size: 13.5px; font-weight: 500; }
+  .reload-btn { width: 26px; height: 26px; flex: none; border-radius: 50%; background: var(--soft); display: flex; align-items: center; justify-content: center; color: var(--ink); }
+  .reload-btn svg { width: 13px; height: 13px; }
+  .webpage { flex: 1; min-height: 0; overflow: hidden; display: flex; flex-direction: column; background: #fff; }
+  .site-header { flex: none; height: 44px; padding: 0 16px; display: flex; align-items: center; justify-content: space-between; }
+  .site-logo { display: flex; align-items: center; gap: 6px; color: var(--ink); font-size: 17px; font-weight: 800; letter-spacing: .4px; }
+  .site-logo .mark { width: 21px; height: 21px; border-radius: 7px; background: linear-gradient(135deg, #FFD15C, #FF8A2F); display: flex; align-items: center; justify-content: center; color: #fff; font-size: 12px; font-weight: 800; }
+  .site-nav { display: flex; gap: 12px; color: #7C8881; font-size: 10.5px; font-weight: 600; }
+  .site-nav .active { color: var(--ink); font-weight: 700; }
+  .site-hero { flex: none; position: relative; height: 218px; padding: 16px 18px; overflow: hidden; background: linear-gradient(120deg, #FFF6DD 0%, #FFE9B1 54%, #FFD78F 100%); }
+  .site-hero .glow { position: absolute; right: -30px; top: -65px; width: 210px; height: 210px; border-radius: 50%; background: rgba(255, 255, 255, .38); filter: blur(4px); }
+  .hero-tag { position: relative; z-index: 2; display: inline-flex; align-items: center; padding: 4px 8px; border-radius: 999px; background: rgba(255, 255, 255, .68); color: #76501B; font-size: 10.5px; font-weight: 700; line-height: 1.2; }
+  .hero-title { position: relative; z-index: 2; margin: 10px 0 0; color: var(--ink); font-size: 25px; font-weight: 800; line-height: 1.22; letter-spacing: -.2px; }
+  .hero-sub { position: relative; z-index: 2; margin: 7px 0 0; color: #7F6B47; font-size: 11.5px; font-weight: 500; line-height: 1.4; white-space: nowrap; }
+  .hero-btn { position: relative; z-index: 2; margin-top: 11px; display: inline-flex; align-items: center; gap: 5px; padding: 8px 13px; border-radius: 999px; background: var(--ink); color: #fff; font-size: 11.5px; font-weight: 700; line-height: 1.2; }
+  .hero-phone { position: absolute; right: 23px; top: 29px; width: 104px; height: 186px; z-index: 3; border: 5px solid #1B2921; border-radius: 25px; overflow: hidden; transform: rotate(8deg); background: linear-gradient(160deg, #FFFFFF, #EEE7D8 70%, #DDD4C2); box-shadow: 0 16px 22px rgba(124, 86, 35, .25); }
+  .hero-phone::before { content: ""; position: absolute; left: 50%; top: 7px; transform: translateX(-50%); width: 34px; height: 9px; border-radius: 8px; background: #1B2921; }
+  .hero-phone::after { content: ""; position: absolute; right: 7px; top: 27px; width: 22px; height: 22px; border-radius: 7px; background: #E9E0D0; box-shadow: 0 0 0 3px rgba(255, 255, 255, .55); }
+  .phone-camera { position: absolute; left: 12px; top: 26px; width: 27px; height: 27px; border-radius: 9px; background: #1B2921; box-shadow: inset 0 0 0 5px #293D32; }
+  .phone-label { position: absolute; left: 10px; bottom: 18px; width: 83px; padding: 9px 8px; border-radius: 13px; background: rgba(255, 255, 255, .92); box-shadow: 0 5px 12px rgba(60, 45, 25, .12); }
+  .phone-label b { display: block; color: var(--ink); font-size: 10px; font-weight: 800; line-height: 1.2; }
+  .phone-label span { display: block; margin-top: 3px; color: #D95A1C; font-size: 10.5px; font-weight: 800; white-space: nowrap; }
+  .hero-card { position: absolute; right: 8px; bottom: -26px; width: 120px; height: 98px; border-radius: 22px; background: rgba(255, 255, 255, .46); transform: rotate(-8deg); }
+  .site-services { flex: none; height: 61px; padding: 0 20px; display: flex; align-items: center; justify-content: space-between; background: #fff; }
+  .service { display: flex; align-items: center; gap: 7px; }
+  .service-icon { width: 27px; height: 27px; flex: none; border-radius: 9px; display: flex; align-items: center; justify-content: center; font-size: 12px; font-weight: 800; }
+  .service-icon.y { background: #FFF0DD; color: #C86A22; }
+  .service-icon.m { background: #E4F3EB; color: #227A5A; }
+  .service-icon.b { background: #E8F1F9; color: #367FBD; }
+  .service b { display: block; color: var(--ink); font-size: 11px; font-weight: 700; line-height: 1.2; }
+  .service span { display: block; margin-top: 2px; color: #7B8781; font-size: 9.5px; font-weight: 500; line-height: 1.2; }
+  .site-popular { flex: none; padding: 2px 16px 0; background: #fff; }
+  .pop-head { margin-bottom: 8px; display: flex; align-items: baseline; justify-content: space-between; }
+  .pop-head b { color: var(--ink); font-size: 13.5px; font-weight: 700; }
+  .pop-head span { color: #8A958F; font-size: 10px; font-weight: 500; }
+  .pop-grid { display: flex; gap: 8px; }
+  .pop-card { flex: 1; height: 76px; border-radius: 15px; background: #F7F5F0; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 6px; }
+  .pop-card > span { color: #4E5D56; font-size: 10.5px; font-weight: 600; line-height: 1.2; }
+  .device { position: relative; width: 20px; height: 28px; border: 2px solid #3E5147; border-radius: 5px; background: linear-gradient(160deg, #fff, #ECE7DD); }
+  .device.tablet { width: 26px; height: 22px; }
+  .device.laptop { width: 30px; height: 18px; border-radius: 4px 4px 2px 2px; }
+  .device.laptop::after { content: ""; position: absolute; left: -6px; bottom: -6px; width: 38px; height: 4px; border-radius: 0 0 4px 4px; background: #43554B; }
+  .site-promo { flex: none; margin: 12px 16px 0; padding: 12px 14px; display: flex; align-items: center; justify-content: space-between; border-radius: 17px; background: var(--ink); color: #fff; }
+  .site-promo b { display: block; font-size: 13px; font-weight: 700; line-height: 1.2; }
+  .site-promo span { display: block; margin-top: 4px; color: rgba(255, 255, 255, .58); font-size: 9.5px; font-weight: 500; }
+  .promo-btn { flex: none; padding: 7px 10px; border-radius: 999px; background: #FF8A36; color: #fff; font-size: 10.5px; font-weight: 700; white-space: nowrap; }
+  .site-stores { flex: none; padding: 10px 16px 14px; display: flex; gap: 8px; background: #fff; }
+  .store-card { flex: 1; padding: 10px 11px; border-radius: 14px; min-height: 49px; }
+  .store-card.warm { background: #FFF6E7; }
+  .store-card.mint { background: #F0F8F4; }
+  .store-card b { display: block; color: var(--ink); font-size: 10.5px; font-weight: 700; line-height: 1.2; }
+  .store-card span { display: block; margin-top: 4px; color: #79867F; font-size: 9.5px; font-weight: 500; line-height: 1.2; }
+  .browser-bottom { flex: none; position: relative; height: 82px; padding: 7px 18px 20px; display: flex; align-items: center; justify-content: space-between; background: var(--canvas); border-top: 1px solid var(--line); }
+  .tool-btn { width: 44px; height: 44px; flex: none; display: flex; align-items: center; justify-content: center; color: var(--ink); }
+  .tool-btn svg { width: 21px; height: 21px; }
+  .tool-btn.disabled { color: rgba(24, 33, 28, .20); }
+  .scan-button { width: 54px; height: 54px; flex: none; border-radius: 50%; background: linear-gradient(135deg, #FFA24C, #E95418); display: flex; align-items: center; justify-content: center; color: #fff; box-shadow: 0 6px 18px rgba(255, 122, 47, .36); }
+  .scan-button svg { width: 25px; height: 25px; }
+
+  /* 03 — Scanner */
+  .scanner { background: #07100C; }
+  .camera-bg {
+    position: absolute; inset: 0;
+    background:
+      radial-gradient(ellipse 390px 310px at 64% 48%, rgba(113, 153, 132, .62), transparent 72%),
+      radial-gradient(ellipse 340px 500px at 22% 82%, rgba(188, 150, 94, .36), transparent 70%),
+      linear-gradient(155deg, #15251E 0%, #080F0C 56%, #101813 100%);
+  }
+  .qr-sheet { position: absolute; left: 50%; top: 50%; width: 324px; height: 324px; transform: translate(-50%, -50%) rotate(6deg); border-radius: 28px; background: #FFFDF6; box-shadow: 0 28px 70px rgba(0, 0, 0, .55); display: flex; align-items: center; justify-content: center; }
+  .qr-sheet img { width: 232px; height: 232px; }
+  .shade { position: absolute; z-index: 3; background: rgba(3, 8, 6, .60); }
+  .shade.top { left: 0; right: 0; top: 0; height: calc(50% - 134px); }
+  .shade.bottom { left: 0; right: 0; bottom: 0; height: calc(50% - 134px); }
+  .shade.left { left: 0; top: calc(50% - 134px); width: calc(50% - 134px); height: 268px; }
+  .shade.right { right: 0; top: calc(50% - 134px); width: calc(50% - 134px); height: 268px; }
+  .scan-frame { position: absolute; left: 50%; top: 50%; width: 268px; height: 268px; transform: translate(-50%, -50%); z-index: 5; }
+  .corner { position: absolute; width: 36px; height: 36px; border: 4px solid rgba(255, 255, 255, .96); }
+  .corner.tl { left: -2px; top: -2px; border-right: 0; border-bottom: 0; border-top-left-radius: 28px; }
+  .corner.tr { right: -2px; top: -2px; border-left: 0; border-bottom: 0; border-top-right-radius: 28px; }
+  .corner.bl { left: -2px; bottom: -2px; border-right: 0; border-top: 0; border-bottom-left-radius: 28px; }
+  .corner.br { right: -2px; bottom: -2px; border-left: 0; border-top: 0; border-bottom-right-radius: 28px; }
+  .scanline { position: absolute; left: 25px; right: 25px; top: 42%; height: 3px; border-radius: 2px; background: linear-gradient(90deg, rgba(255, 179, 71, 0), #FFC766 28%, #FFE3A8 50%, #FFC766 72%, rgba(255, 179, 71, 0)); box-shadow: 0 0 14px rgba(255, 179, 71, .85), 0 0 32px rgba(255, 179, 71, .35); }
+  .scanner .statusbar { position: absolute; top: 0; left: 0; right: 0; }
+  .scan-header { position: absolute; top: 58px; left: 20px; right: 20px; z-index: 40; height: 44px; display: flex; align-items: center; justify-content: space-between; }
+  .glass-circle { width: 40px; height: 40px; border-radius: 50%; background: rgba(255, 255, 255, .16); border: 1px solid rgba(255, 255, 255, .20); display: flex; align-items: center; justify-content: center; color: #fff; }
+  .glass-circle svg { width: 15px; height: 15px; }
+  .scan-title { color: #fff; font-size: 17px; font-weight: 700; }
+  .scan-header .balance { width: 40px; height: 40px; }
+  .scan-footer { position: absolute; left: 20px; right: 20px; bottom: 42px; z-index: 40; display: flex; flex-direction: column; align-items: center; gap: 13px; }
+  .scan-hint { color: rgba(255, 255, 255, .88); font-size: 13.5px; font-weight: 500; line-height: 1.45; text-align: center; }
+  .gallery-pill { height: 44px; padding: 0 18px; display: flex; align-items: center; gap: 8px; border-radius: 999px; background: rgba(255, 255, 255, .16); border: 1px solid rgba(255, 255, 255, .20); color: #fff; font-size: 14.5px; font-weight: 600; }
+  .gallery-pill svg { width: 17px; height: 17px; }
+
+  /* 04 — Result */
+  .result { display: flex; flex-direction: column; background: var(--canvas); }
+  .result-header { flex: none; position: relative; z-index: 2; height: 44px; margin-top: 4px; display: flex; align-items: center; justify-content: center; }
+  .result-title { color: var(--ink); font-size: 17px; font-weight: 700; }
+  .result-left, .result-right { position: absolute; top: 0; height: 44px; display: flex; align-items: center; }
+  .result-left { left: 20px; gap: 4px; color: var(--ink); font-size: 14px; font-weight: 600; }
+  .result-left svg { width: 12px; height: 12px; }
+  .result-right { right: 20px; color: var(--ink-soft); font-size: 14.5px; font-weight: 600; }
+  .result-body { flex: 1; position: relative; z-index: 2; padding: 0 20px 24px; display: flex; align-items: center; justify-content: center; }
+  .result-card { width: 100%; padding: 22px 20px; display: flex; flex-direction: column; align-items: center; gap: 14px; border-radius: 28px; background: rgba(255, 255, 255, .90); border: 1px solid #fff; box-shadow: 0 10px 30px rgba(22, 28, 23, .065); }
+  .result-icon { width: 80px; height: 80px; flex: none; border-radius: 50%; background: var(--mint); display: flex; align-items: center; justify-content: center; color: #227A5A; }
+  .result-icon svg { width: 34px; height: 34px; }
+  .result-headtext { text-align: center; }
+  .result-headtext .eyebrow { color: var(--ink-soft); font-size: 13px; font-weight: 700; line-height: 1.2; }
+  .result-headtext .domain { margin-top: 5px; color: var(--ink); font-size: 24px; font-weight: 800; line-height: 1.25; letter-spacing: -.2px; }
+  .url-card { width: 100%; padding: 14px; display: flex; align-items: flex-start; gap: 10px; border-radius: 16px; background: rgba(241, 238, 231, .86); }
+  .url-card svg { width: 13px; height: 13px; flex: none; margin-top: 2px; color: var(--ink-soft); }
+  .url-text { color: var(--ink); font: 500 13px/1.45 "Cascadia Mono", Consolas, monospace; word-break: break-all; text-align: left; }
+  .context-pill { height: 32px; max-width: 100%; padding: 0 12px; display: flex; align-items: center; gap: 8px; border-radius: 999px; background: rgba(228, 243, 235, .72); color: var(--ink-soft); font-size: 12.5px; font-weight: 600; white-space: nowrap; }
+  .context-pill .dot { width: 10px; height: 10px; flex: none; border-radius: 50%; background: linear-gradient(135deg, #FFC657, #FF8A2F); }
+  .result-actions { width: 100%; margin-top: 2px; display: flex; flex-direction: column; gap: 10px; }
+  .primary-action { height: 52px; display: flex; align-items: center; justify-content: center; gap: 8px; border-radius: 17px; background: var(--ink); color: #fff; font-size: 16px; font-weight: 700; }
+  .primary-action svg { width: 15px; height: 15px; }
+  .secondary-row { display: flex; gap: 10px; }
+  .secondary-action { flex: 1; height: 46px; display: flex; align-items: center; justify-content: center; gap: 6px; border-radius: 15px; background: #fff; border: 1px solid var(--line); color: var(--ink); font-size: 14px; font-weight: 700; }
+  .secondary-action svg { width: 13px; height: 13px; }
+  .result-foot { color: rgba(101, 113, 107, .82); font-size: 12px; font-weight: 500; text-align: center; line-height: 1.5; margin-top: 3px; }
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <symbol id="i-user" viewBox="0 0 24 24"><circle cx="12" cy="8" r="4.2" fill="currentColor"/><path d="M4.4 20.2c.6-4.1 3.7-6.4 7.6-6.4s7 2.3 7.6 6.4" fill="currentColor"/></symbol>
+    <symbol id="i-shield" viewBox="0 0 24 24"><path d="M12 2.4l7.6 2.8v6c0 4.7-3 8.7-7.6 10.4-4.6-1.7-7.6-5.7-7.6-10.4v-6z" fill="currentColor"/><path d="M8.2 11.9l2.5 2.5 5-5.1" fill="none" stroke="#E4F3EB" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="i-lock" viewBox="0 0 24 24"><rect x="5" y="10" width="14" height="11" rx="3" fill="currentColor"/><path d="M8 10V7.4a4 4 0 018 0V10" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></symbol>
+    <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M7 17L17 7M9 7h8v8" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="i-chevron-left" viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="i-chevron-right" viewBox="0 0 24 24"><path d="M9 5l7 7-7 7" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="i-chevron-down" viewBox="0 0 24 24"><path d="M6 9l6 6 6-6" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="i-refresh" viewBox="0 0 24 24"><path d="M20 12a8 8 0 10-2.4 5.7M20 5v6h-6" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="i-home" viewBox="0 0 24 24"><path d="M4 11.2L12 4l8 7.2V19a1 1 0 01-1 1h-4.2v-6H9.2v6H5a1 1 0 01-1-1z" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="i-safari" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5" fill="none" stroke="currentColor" stroke-width="2.1"/><path d="M15.8 8.2l-2.4 5.2-5.2 2.4 2.4-5.2z" fill="currentColor"/></symbol>
+    <symbol id="i-qr" viewBox="0 0 24 24"><path d="M4 8.5V6a2 2 0 012-2h2.5M15.5 4H18a2 2 0 012 2v2.5M20 15.5V18a2 2 0 01-2 2h-2.5M8.5 20H6a2 2 0 01-2-2v-2.5" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"/><rect x="8.6" y="8.6" width="6.8" height="6.8" rx="1.6" fill="currentColor"/></symbol>
+    <symbol id="i-photo" viewBox="0 0 24 24"><rect x="3.5" y="4.5" width="17" height="15" rx="3" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="8.5" cy="9.5" r="1.6" fill="currentColor"/><path d="M4.5 16.5l4.6-4 3.2 2.8 2.7-2.3 4.5 4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="i-x" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round"/></symbol>
+    <symbol id="i-retry" viewBox="0 0 24 24"><path d="M4.5 12a7.5 7.5 0 0112.8-5.4M20 4v6h-6" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="i-link" viewBox="0 0 24 24"><path d="M10 13a5 5 0 007.1 0l2-2a5 5 0 00-7.1-7.1l-1.1 1.1" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/><path d="M14 11a5 5 0 00-7.1 0l-2 2A5 5 0 0012 20.1l1.1-1.1" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="i-copy" viewBox="0 0 24 24"><rect x="8" y="8" width="11" height="12" rx="2" fill="none" stroke="currentColor" stroke-width="2"/><path d="M16 8V6a2 2 0 00-2-2H6a2 2 0 00-2 2v9a2 2 0 002 2h2" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></symbol>
+    <symbol id="i-small-link" viewBox="0 0 24 24"><path d="M10 13a5 5 0 007.1 0l2-2a5 5 0 00-7.1-7.1l-1.1 1.1M14 11a5 5 0 00-7.1 0l-2 2A5 5 0 0012 20.1l1.1-1.1" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  </defs>
+</svg>
+
+<div class="board">
+  <div class="topline">
+    <div class="board-title">
+      <h1>爱回收多开</h1>
+      <p>iPhone / iPad · 一个账号，一个独立空间，一个二维码入口</p>
+    </div>
+    <div class="preview-badge">界面设计预览 <span>·</span> 非真机截图</div>
+  </div>
+
+  <div class="phones">
+
+    <!-- 01 — Account spaces -->
+    <div class="phone-col">
+      <div class="phone">
+        <section class="screen home">
+          <div class="statusbar">
+            <span class="time">18:04</span>
+            <div class="island"></div>
+            <div class="status-icons"><div class="signal"><i></i><i></i><i></i><i></i></div><div class="battery"></div></div>
+          </div>
+          <div class="home-content">
+            <div class="topbar">
+              <img class="brand-icon" src="../AihuishouMulti/Resources/Assets.xcassets/AppIcon.appiconset/AppIcon-1024.png" alt="">
+              <div>
+                <div class="brand-name">爱回收多开</div>
+                <div class="brand-sub">多账号浏览器</div>
+              </div>
+              <div class="new-pill"><span class="plus">+</span>新建空间</div>
+            </div>
+
+            <div class="home-title">
+              <h1>账号空间</h1>
+              <p>为每个爱回收账号，留一个独立的浏览器空间。</p>
+            </div>
+
+            <div class="privacy">
+              <div class="privacy-icon"><svg><use href="#i-shield"/></svg></div>
+              <div>
+                <b>账号各自独立</b>
+                <span>Cookie、缓存与登录状态分别保存</span>
+              </div>
+            </div>
+
+            <div class="section-head">
+              <b>我的空间</b>
+              <span class="count-chip">2 个空间</span>
+            </div>
+
+            <div class="account-card">
+              <div class="more-dots"><i></i><i></i><i></i></div>
+              <div class="card-top">
+                <div class="avatar sunrise"><svg><use href="#i-user"/></svg></div>
+                <div>
+                  <div class="account-name">主账号</div>
+                  <div class="last-opened">上次打开：刚刚</div>
+                </div>
+              </div>
+              <div class="card-bottom">
+                <span class="independent"><svg><use href="#i-lock"/></svg>独立会话</span>
+                <span class="dotsep">·</span>
+                <span class="host">aihuishou.com</span>
+                <span class="go-circle"><svg><use href="#i-arrow"/></svg></span>
+              </div>
+            </div>
+
+            <div class="account-card">
+              <div class="more-dots"><i></i><i></i><i></i></div>
+              <div class="card-top">
+                <div class="avatar mint"><svg><use href="#i-user"/></svg></div>
+                <div>
+                  <div class="account-name">门店号</div>
+                  <div class="last-opened">上次打开：昨天</div>
+                </div>
+              </div>
+              <div class="card-bottom">
+                <span class="independent"><svg><use href="#i-lock"/></svg>独立会话</span>
+                <span class="dotsep">·</span>
+                <span class="host">aihuishou.com</span>
+                <span class="go-circle"><svg><use href="#i-arrow"/></svg></span>
+              </div>
+            </div>
+
+            <div class="add-card">
+              <div class="add-plus">+</div>
+              <div class="add-text">
+                <b>新建账号空间</b>
+                <span>为另一个账号准备独立的浏览器环境</span>
+              </div>
+            </div>
+
+            <div class="home-foot">删除空间会清除本地数据 · 非爱回收官方应用</div>
+          </div>
+          <div class="home-ind"></div>
+        </section>
+      </div>
+      <div class="caption">
+        <div class="label"><span class="num">01</span>账号空间</div>
+        <small>独立 Cookie，随时切换账号</small>
+      </div>
+    </div>
+
+    <!-- 02 — Isolated browser -->
+    <div class="phone-col">
+      <div class="phone">
+        <section class="screen browser">
+          <div class="statusbar">
+            <span class="time">18:04</span>
+            <div class="island"></div>
+            <div class="status-icons"><div class="signal"><i></i><i></i><i></i><i></i></div><div class="battery"></div></div>
+          </div>
+
+          <div class="browser-top">
+            <div class="browser-row">
+              <div class="back-account"><svg><use href="#i-chevron-left"/></svg>账号</div>
+              <div class="account-chip"><span class="chip-dot"></span>主账号<svg><use href="#i-chevron-down"/></svg></div>
+              <div class="menu-holder"><div class="menu-circle"><i></i><i></i><i></i></div></div>
+            </div>
+            <div class="addressbar">
+              <svg class="lock"><use href="#i-lock"/></svg>
+              <span class="url">www.aihuishou.com</span>
+              <span class="reload-btn"><svg><use href="#i-refresh"/></svg></span>
+            </div>
+          </div>
+
+          <div class="webpage">
+            <div class="site-header">
+              <div class="site-logo"><span class="mark">回</span>爱回收</div>
+              <div class="site-nav"><span class="active">回收</span><span>严选</span><span>门店</span></div>
+            </div>
+
+            <div class="site-hero">
+              <div class="glow"></div>
+              <div class="hero-card"></div>
+              <span class="hero-tag">上门回收 · 当面验机</span>
+              <div class="hero-title">旧机回收<br>先估价，再决定</div>
+              <div class="hero-sub">支持手机、平板、笔记本等 100+ 品类</div>
+              <div class="hero-btn">立即估价 <span>→</span></div>
+              <div class="hero-phone">
+                <div class="phone-camera"></div>
+                <div class="phone-label"><b>旧机估值</b><span>¥ 2,680 起</span></div>
+              </div>
+            </div>
+
+            <div class="site-services">
+              <div class="service">
+                <div class="service-icon y">¥</div>
+                <div><b>高价回收</b><span>透明报价</span></div>
+              </div>
+              <div class="service">
+                <div class="service-icon m">✓</div>
+                <div><b>专业验机</b><span>当面检测</span></div>
+              </div>
+              <div class="service">
+                <div class="service-icon b">盾</div>
+                <div><b>隐私清除</b><span>安心交付</span></div>
+              </div>
+            </div>
+
+            <div class="site-popular">
+              <div class="pop-head"><b>热门回收</b><span>看看你的旧机值多少</span></div>
+              <div class="pop-grid">
+                <div class="pop-card"><div class="device"></div><span>手机</span></div>
+                <div class="pop-card"><div class="device tablet"></div><span>平板</span></div>
+                <div class="pop-card"><div class="device laptop"></div><span>笔记本</span></div>
+              </div>
+            </div>
+
+            <div class="site-promo">
+              <div><b>你的旧机，值多少钱？</b><span>30 秒完成在线估价，价格透明</span></div>
+              <div class="promo-btn">开始估价</div>
+            </div>
+
+            <div class="site-stores">
+              <div class="store-card warm"><b>附近门店</b><span>专业验机 · 当面回收</span></div>
+              <div class="store-card mint"><b>上门回收</b><span>预约时间 · 省心省力</span></div>
+            </div>
+          </div>
+
+          <div class="browser-bottom">
+            <div class="tool-btn"><svg><use href="#i-chevron-left"/></svg></div>
+            <div class="tool-btn disabled"><svg><use href="#i-chevron-right"/></svg></div>
+            <div class="scan-button"><svg><use href="#i-qr"/></svg></div>
+            <div class="tool-btn"><svg><use href="#i-home"/></svg></div>
+            <div class="tool-btn"><svg><use href="#i-safari"/></svg></div>
+          </div>
+          <div class="home-ind"></div>
+        </section>
+      </div>
+      <div class="caption">
+        <div class="label"><span class="num">02</span>隔离浏览器</div>
+        <small>顶部显示当前空间，底部扫码随时可用</small>
+      </div>
+    </div>
+
+    <!-- 03 — QR scanner -->
+    <div class="phone-col">
+      <div class="phone">
+        <section class="screen scanner">
+          <div class="camera-bg"></div>
+          <div class="qr-sheet"><img src="qr-demo.svg" alt="示例二维码"></div>
+          <div class="shade top"></div>
+          <div class="shade bottom"></div>
+          <div class="shade left"></div>
+          <div class="shade right"></div>
+          <div class="scan-frame">
+            <div class="corner tl"></div>
+            <div class="corner tr"></div>
+            <div class="corner bl"></div>
+            <div class="corner br"></div>
+            <div class="scanline"></div>
+          </div>
+
+          <div class="statusbar light">
+            <span class="time">18:04</span>
+            <div class="island"></div>
+            <div class="status-icons"><div class="signal"><i></i><i></i><i></i><i></i></div><div class="battery"></div></div>
+          </div>
+
+          <div class="scan-header">
+            <div class="glass-circle"><svg><use href="#i-x"/></svg></div>
+            <div class="scan-title">扫一扫</div>
+            <div class="balance"></div>
+          </div>
+
+          <div class="scan-footer">
+            <div class="scan-hint">将二维码放入框内，识别后会在当前账号空间打开</div>
+            <div class="gallery-pill"><svg><use href="#i-photo"/></svg>从相册选择二维码</div>
+          </div>
+          <div class="home-ind light"></div>
+        </section>
+      </div>
+      <div class="caption">
+        <div class="label"><span class="num">03</span>扫一扫</div>
+        <small>实时相机识别，也支持相册里的二维码图片</small>
+      </div>
+    </div>
+
+    <!-- 04 — QR result -->
+    <div class="phone-col">
+      <div class="phone">
+        <section class="screen result">
+          <div class="statusbar">
+            <span class="time">18:04</span>
+            <div class="island"></div>
+            <div class="status-icons"><div class="signal"><i></i><i></i><i></i><i></i></div><div class="battery"></div></div>
+          </div>
+
+          <div class="result-header">
+            <div class="result-left"><svg><use href="#i-retry"/></svg>继续扫描</div>
+            <div class="result-title">扫描结果</div>
+            <div class="result-right">完成</div>
+          </div>
+
+          <div class="result-body">
+            <div class="result-card">
+              <div class="result-icon"><svg><use href="#i-link"/></svg></div>
+              <div class="result-headtext">
+                <div class="eyebrow">识别到网页链接</div>
+                <div class="domain">aihuishou.com</div>
+              </div>
+              <div class="url-card">
+                <svg><use href="#i-small-link"/></svg>
+                <div class="url-text">https://www.aihuishou.com/</div>
+              </div>
+              <div class="context-pill"><span class="dot"></span>在「主账号」的独立空间中打开</div>
+              <div class="result-actions">
+                <div class="primary-action"><svg><use href="#i-arrow"/></svg>在当前账号窗口打开</div>
+                <div class="secondary-row">
+                  <div class="secondary-action"><svg><use href="#i-copy"/></svg>复制链接</div>
+                  <div class="secondary-action"><svg><use href="#i-qr"/></svg>继续扫描</div>
+                </div>
+              </div>
+              <div class="result-foot">链接只会加载到当前空间，不会带入其他账号的登录状态</div>
+            </div>
+          </div>
+          <div class="home-ind"></div>
+        </section>
+      </div>
+      <div class="caption">
+        <div class="label"><span class="num">04</span>扫码结果</div>
+        <small>识别网址后，确认在当前账号空间打开</small>
+      </div>
+    </div>
+
+  </div>
+</div>
+</body>
+</html>

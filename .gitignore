@@ -1,0 +1,10 @@
+.DS_Store
+build/
+dist/
+DerivedData/
+*.xcuserstate
+xcuserdata/
+tools/_vendor/
+tools/_tmp/
+tools/_wheels/
+tools/_*.py

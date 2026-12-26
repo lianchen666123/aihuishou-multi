@@ -1,0 +1,526 @@
+// !$*UTF8*$!
+{
+	archiveVersion = 1;
+	classes = {
+	};
+	objectVersion = 56;
+	objects = {
+
+/* Begin PBXBuildFile section */
+		9E81AF0A8BC094235D0AEF89 /* AihuishouMultiApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = A6FFDEA817C5BC4006C21BD0 /* AihuishouMultiApp.swift */; };
+		8E599A9199B08148D874D39F /* BrowserController.swift in Sources */ = {isa = PBXBuildFile; fileRef = B24AD803E886B4A7A73D956D /* BrowserController.swift */; };
+		E1BC5322CB04A02E2BD95BCB /* BrowserView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 259FBAF06522D7257705B031 /* BrowserView.swift */; };
+		9B08434BC0E11E4DCDE6BFBE /* AccountProfile.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7E0D4934C75DD918CC0F30E2 /* AccountProfile.swift */; };
+		222352EAD085FC548A7E7892 /* ProfileStore.swift in Sources */ = {isa = PBXBuildFile; fileRef = 10CDB72BC47EB203F9801E48 /* ProfileStore.swift */; };
+		36F84072277C9B5B746B6939 /* AccountCardView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 01890F6A92DD67B01A30A5DB /* AccountCardView.swift */; };
+		F48D292C42957E1008991C42 /* ProfileEditorView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4994092C1C6BED787B16B807 /* ProfileEditorView.swift */; };
+		F935BAD937FADADF0BCF51A6 /* ProfileListView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 562CCBB51E73B60363E3BF74 /* ProfileListView.swift */; };
+		C7F8E20013A5A88DC6320970 /* QRCodeImageDecoder.swift in Sources */ = {isa = PBXBuildFile; fileRef = 15862AEAD270D2E1F7987BE2 /* QRCodeImageDecoder.swift */; };
+		78D6FD8F1FA241BD31A56581 /* QRCodePayload.swift in Sources */ = {isa = PBXBuildFile; fileRef = 13FEC301FA1C877E0CDA5521 /* QRCodePayload.swift */; };
+		44E2F4D7636FBADFA36BD3D8 /* QRScannerScreen.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3EAEE6E890C1882DE952AA91 /* QRScannerScreen.swift */; };
+		38DCC7D300991652E0B83AA2 /* QRScannerViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = 053A1F99BC3496B7C786280B /* QRScannerViewController.swift */; };
+		D6DCDB82EE2CB859D60AD4C2 /* AppTheme.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1D0968A41F628A2E11D03188 /* AppTheme.swift */; };
+		9B53DA9A146852B0CC50D5B0 /* URLInputParser.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2C48BD70DF624BBC4CD2F01E /* URLInputParser.swift */; };
+		6A6E01D30F97C617999BDFFE /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = 2EC269C62DC63C26A6698028 /* Assets.xcassets */; };
+		99B7D9EC48EF32EA2285F0CB /* PrivacyInfo.xcprivacy in Resources */ = {isa = PBXBuildFile; fileRef = B9970C73F24019AFEB691786 /* PrivacyInfo.xcprivacy */; };
+/* End PBXBuildFile section */
+
+/* Begin PBXFileReference section */
+		F5BF48AA40CAD7891EB709FC /* AihuishouMulti.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = AihuishouMulti.app; sourceTree = BUILT_PRODUCTS_DIR; };
+		A6FFDEA817C5BC4006C21BD0 /* AihuishouMultiApp.swift */ = {
+			isa = PBXFileReference;
+			lastKnownFileType = "sourcecode.swift";
+			path = "AihuishouMultiApp.swift";
+			sourceTree = "<group>";
+		};
+		B24AD803E886B4A7A73D956D /* BrowserController.swift */ = {
+			isa = PBXFileReference;
+			lastKnownFileType = "sourcecode.swift";
+			path = "BrowserController.swift";
+			sourceTree = "<group>";
+		};
+		259FBAF06522D7257705B031 /* BrowserView.swift */ = {
+			isa = PBXFileReference;
+			lastKnownFileType = "sourcecode.swift";
+			path = "BrowserView.swift";
+			sourceTree = "<group>";
+		};
+		7E0D4934C75DD918CC0F30E2 /* AccountProfile.swift */ = {
+			isa = PBXFileReference;
+			lastKnownFileType = "sourcecode.swift";
+			path = "AccountProfile.swift";
+			sourceTree = "<group>";
+		};
+		10CDB72BC47EB203F9801E48 /* ProfileStore.swift */ = {
+			isa = PBXFileReference;
+			lastKnownFileType = "sourcecode.swift";
+			path = "ProfileStore.swift";
+			sourceTree = "<group>";
+		};
+		01890F6A92DD67B01A30A5DB /* AccountCardView.swift */ = {
+			isa = PBXFileReference;
+			lastKnownFileType = "sourcecode.swift";
+			path = "AccountCardView.swift";
+			sourceTree = "<group>";
+		};
+		4994092C1C6BED787B16B807 /* ProfileEditorView.swift */ = {
+			isa = PBXFileReference;
+			lastKnownFileType = "sourcecode.swift";
+			path = "ProfileEditorView.swift";
+			sourceTree = "<group>";
+		};
+		562CCBB51E73B60363E3BF74 /* ProfileListView.swift */ = {
+			isa = PBXFileReference;
+			lastKnownFileType = "sourcecode.swift";
+			path = "ProfileListView.swift";
+			sourceTree = "<group>";
+		};
+		15862AEAD270D2E1F7987BE2 /* QRCodeImageDecoder.swift */ = {
+			isa = PBXFileReference;
+			lastKnownFileType = "sourcecode.swift";
+			path = "QRCodeImageDecoder.swift";
+			sourceTree = "<group>";
+		};
+		13FEC301FA1C877E0CDA5521 /* QRCodePayload.swift */ = {
+			isa = PBXFileReference;
+			lastKnownFileType = "sourcecode.swift";
+			path = "QRCodePayload.swift";
+			sourceTree = "<group>";
+		};
+		3EAEE6E890C1882DE952AA91 /* QRScannerScreen.swift */ = {
+			isa = PBXFileReference;
+			lastKnownFileType = "sourcecode.swift";
+			path = "QRScannerScreen.swift";
+			sourceTree = "<group>";
+		};
+		053A1F99BC3496B7C786280B /* QRScannerViewController.swift */ = {
+			isa = PBXFileReference;
+			lastKnownFileType = "sourcecode.swift";
+			path = "QRScannerViewController.swift";
+			sourceTree = "<group>";
+		};
+		1D0968A41F628A2E11D03188 /* AppTheme.swift */ = {
+			isa = PBXFileReference;
+			lastKnownFileType = "sourcecode.swift";
+			path = "AppTheme.swift";
+			sourceTree = "<group>";
+		};
+		2C48BD70DF624BBC4CD2F01E /* URLInputParser.swift */ = {
+			isa = PBXFileReference;
+			lastKnownFileType = "sourcecode.swift";
+			path = "URLInputParser.swift";
+			sourceTree = "<group>";
+		};
+		2EC269C62DC63C26A6698028 /* Assets.xcassets */ = {
+			isa = PBXFileReference;
+			lastKnownFileType = "folder.assetcatalog";
+			path = "Assets.xcassets";
+			sourceTree = "<group>";
+		};
+		022A64FE24E9856BC73B86D8 /* Info.plist */ = {
+			isa = PBXFileReference;
+			lastKnownFileType = "text.plist.xml";
+			path = "Info.plist";
+			sourceTree = "<group>";
+		};
+		B9970C73F24019AFEB691786 /* PrivacyInfo.xcprivacy */ = {
+			isa = PBXFileReference;
+			lastKnownFileType = "text.xml";
+			path = "PrivacyInfo.xcprivacy";
+			sourceTree = "<group>";
+		};
+/* End PBXFileReference section */
+
+/* Begin PBXFrameworksBuildPhase section */
+		424153ED3CD079DB4DB459AF /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXFrameworksBuildPhase section */
+
+/* Begin PBXGroup section */
+		D1D0524B025E57AFFF263442 /* App */ = {
+			isa = PBXGroup;
+			children = (
+				A6FFDEA817C5BC4006C21BD0 /* AihuishouMultiApp.swift */,
+			);
+			path = "App";
+			sourceTree = "<group>";
+		};
+		F2575EDE5A9FE10DC6BC790C /* Browser */ = {
+			isa = PBXGroup;
+			children = (
+				B24AD803E886B4A7A73D956D /* BrowserController.swift */,
+				259FBAF06522D7257705B031 /* BrowserView.swift */,
+			);
+			path = "Browser";
+			sourceTree = "<group>";
+		};
+		A1C86A29E589D48EC70B6A32 /* Models */ = {
+			isa = PBXGroup;
+			children = (
+				7E0D4934C75DD918CC0F30E2 /* AccountProfile.swift */,
+				10CDB72BC47EB203F9801E48 /* ProfileStore.swift */,
+			);
+			path = "Models";
+			sourceTree = "<group>";
+		};
+		B2C72CEC8E044D3A96D92606 /* Profiles */ = {
+			isa = PBXGroup;
+			children = (
+				01890F6A92DD67B01A30A5DB /* AccountCardView.swift */,
+				4994092C1C6BED787B16B807 /* ProfileEditorView.swift */,
+				562CCBB51E73B60363E3BF74 /* ProfileListView.swift */,
+			);
+			path = "Profiles";
+			sourceTree = "<group>";
+		};
+		065F1FCFC023FACB79CF0616 /* Scanner */ = {
+			isa = PBXGroup;
+			children = (
+				15862AEAD270D2E1F7987BE2 /* QRCodeImageDecoder.swift */,
+				13FEC301FA1C877E0CDA5521 /* QRCodePayload.swift */,
+				3EAEE6E890C1882DE952AA91 /* QRScannerScreen.swift */,
+				053A1F99BC3496B7C786280B /* QRScannerViewController.swift */,
+			);
+			path = "Scanner";
+			sourceTree = "<group>";
+		};
+		9021D2FAC036FC5D483E9E11 /* Utilities */ = {
+			isa = PBXGroup;
+			children = (
+				1D0968A41F628A2E11D03188 /* AppTheme.swift */,
+				2C48BD70DF624BBC4CD2F01E /* URLInputParser.swift */,
+			);
+			path = "Utilities";
+			sourceTree = "<group>";
+		};
+		887A6F90336FF23D95C3914B /* Resources */ = {
+			isa = PBXGroup;
+			children = (
+				2EC269C62DC63C26A6698028 /* Assets.xcassets */,
+				022A64FE24E9856BC73B86D8 /* Info.plist */,
+				B9970C73F24019AFEB691786 /* PrivacyInfo.xcprivacy */,
+			);
+			path = "Resources";
+			sourceTree = "<group>";
+		};
+		B4AE6896E1D6FFA0714BCF58 /* AihuishouMulti */ = {
+			isa = PBXGroup;
+			children = (
+				D1D0524B025E57AFFF263442 /* App */,
+				F2575EDE5A9FE10DC6BC790C /* Browser */,
+				A1C86A29E589D48EC70B6A32 /* Models */,
+				B2C72CEC8E044D3A96D92606 /* Profiles */,
+				065F1FCFC023FACB79CF0616 /* Scanner */,
+				9021D2FAC036FC5D483E9E11 /* Utilities */,
+				887A6F90336FF23D95C3914B /* Resources */,
+			);
+			path = "AihuishouMulti";
+			sourceTree = "<group>";
+		};
+		547D009064F7C3F13BEF3460 /* Products */ = {
+			isa = PBXGroup;
+			children = (
+				F5BF48AA40CAD7891EB709FC /* AihuishouMulti.app */,
+			);
+			name = Products;
+			sourceTree = "<group>";
+		};
+		518DA81DB9B99529C0C0AEBE = {
+			isa = PBXGroup;
+			children = (
+				B4AE6896E1D6FFA0714BCF58 /* AihuishouMulti */,
+				547D009064F7C3F13BEF3460 /* Products */,
+			);
+			sourceTree = "<group>";
+		};
+/* End PBXGroup section */
+
+/* Begin PBXNativeTarget section */
+		42AEFBAE01D2DFD981F7DA7D /* AihuishouMulti */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 354589B28580510B6EC24620 /* Build configuration list for PBXNativeTarget "AihuishouMulti" */;
+			buildPhases = (
+				7A70D71C385290AF96BF1031 /* Sources */,
+				424153ED3CD079DB4DB459AF /* Frameworks */,
+				285BB1C1430063331E9F5DD0 /* Resources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+			);
+			name = AihuishouMulti;
+			productName = AihuishouMulti;
+			productReference = F5BF48AA40CAD7891EB709FC /* AihuishouMulti.app */;
+			productType = "com.apple.product-type.application";
+		};
+/* End PBXNativeTarget section */
+
+/* Begin PBXProject section */
+		46F86FAA6BBF9AC94A7E4595 /* Project object */ = {
+			isa = PBXProject;
+			attributes = {
+				BuildIndependentTargetsInParallel = 1;
+				LastSwiftUpdateCheck = 1500;
+				LastUpgradeCheck = 1500;
+				TargetAttributes = {
+					42AEFBAE01D2DFD981F7DA7D = {
+						CreatedOnToolsVersion = 15.0;
+					};
+				};
+			};
+			buildConfigurationList = 1F4E3D13C2320EDA50221924 /* Build configuration list for PBXProject "AihuishouMulti" */;
+			compatibilityVersion = "Xcode 14.0";
+			developmentRegion = en;
+			hasScannedForEncodings = 0;
+			knownRegions = (
+				en,
+				Base,
+				"zh-Hans",
+			);
+			mainGroup = 518DA81DB9B99529C0C0AEBE;
+			productRefGroup = 547D009064F7C3F13BEF3460 /* Products */;
+			projectDirPath = "";
+			projectRoot = "";
+			targets = (
+				42AEFBAE01D2DFD981F7DA7D /* AihuishouMulti */,
+			);
+		};
+/* End PBXProject section */
+
+/* Begin PBXResourcesBuildPhase section */
+		285BB1C1430063331E9F5DD0 = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				6A6E01D30F97C617999BDFFE /* Assets.xcassets in Resources */,
+				99B7D9EC48EF32EA2285F0CB /* PrivacyInfo.xcprivacy in Resources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXResourcesBuildPhase section */
+
+/* Begin PBXSourcesBuildPhase section */
+		7A70D71C385290AF96BF1031 = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				9E81AF0A8BC094235D0AEF89 /* AihuishouMultiApp.swift in Sources */,
+				8E599A9199B08148D874D39F /* BrowserController.swift in Sources */,
+				E1BC5322CB04A02E2BD95BCB /* BrowserView.swift in Sources */,
+				9B08434BC0E11E4DCDE6BFBE /* AccountProfile.swift in Sources */,
+				222352EAD085FC548A7E7892 /* ProfileStore.swift in Sources */,
+				36F84072277C9B5B746B6939 /* AccountCardView.swift in Sources */,
+				F48D292C42957E1008991C42 /* ProfileEditorView.swift in Sources */,
+				F935BAD937FADADF0BCF51A6 /* ProfileListView.swift in Sources */,
+				C7F8E20013A5A88DC6320970 /* QRCodeImageDecoder.swift in Sources */,
+				78D6FD8F1FA241BD31A56581 /* QRCodePayload.swift in Sources */,
+				44E2F4D7636FBADFA36BD3D8 /* QRScannerScreen.swift in Sources */,
+				38DCC7D300991652E0B83AA2 /* QRScannerViewController.swift in Sources */,
+				D6DCDB82EE2CB859D60AD4C2 /* AppTheme.swift in Sources */,
+				9B53DA9A146852B0CC50D5B0 /* URLInputParser.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXSourcesBuildPhase section */
+
+/* Begin XCBuildConfiguration section */
+		92E165A9035A603BE73D2E62 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				CLANG_ANALYZER_NONNULL = YES;
+				CLANG_ANALYZER_NUMBER_OBJECT_CONVERSION = YES_AGGRESSIVE;
+				CLANG_CXX_LANGUAGE_STANDARD = "gnu++20";
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				CLANG_ENABLE_OBJC_WEAK = YES;
+				CLANG_WARN_BLOCK_CAPTURE_AUTORELEASING = YES;
+				CLANG_WARN_BOOL_CONVERSION = YES;
+				CLANG_WARN_COMMA = YES;
+				CLANG_WARN_CONSTANT_CONVERSION = YES;
+				CLANG_WARN_DEPRECATED_OBJC_IMPLEMENTATIONS = YES;
+				CLANG_WARN_DIRECT_OBJC_ISA_USAGE = YES_ERROR;
+				CLANG_WARN_DOCUMENTATION_COMMENTS = YES;
+				CLANG_WARN_EMPTY_BODY = YES;
+				CLANG_WARN_ENUM_CONVERSION = YES;
+				CLANG_WARN_INFINITE_RECURSION = YES;
+				CLANG_WARN_INT_CONVERSION = YES;
+				CLANG_WARN_NON_LITERAL_NULL_CONVERSION = YES;
+				CLANG_WARN_OBJC_IMPLICIT_RETAIN_SELF = YES;
+				CLANG_WARN_OBJC_LITERAL_CONVERSION = YES;
+				CLANG_WARN_OBJC_ROOT_CLASS = YES_ERROR;
+				CLANG_WARN_QUOTED_INCLUDE_IN_FRAMEWORK_HEADER = YES;
+				CLANG_WARN_RANGE_LOOP_ANALYSIS = YES;
+				CLANG_WARN_STRICT_PROTOTYPES = YES;
+				CLANG_WARN_SUSPICIOUS_MOVE = YES;
+				CLANG_WARN_UNGUARDED_AVAILABILITY = YES_AGGRESSIVE;
+				CLANG_WARN_UNREACHABLE_CODE = YES;
+				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
+				COPY_PHASE_STRIP = NO;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				ENABLE_USER_SCRIPT_SANDBOXING = YES;
+				GCC_C_LANGUAGE_STANDARD = gnu17;
+				GCC_NO_COMMON_BLOCKS = YES;
+				GCC_WARN_64_TO_32_BIT_CONVERSION = YES;
+				GCC_WARN_ABOUT_RETURN_TYPE = YES_ERROR;
+				GCC_WARN_UNDECLARED_SELECTOR = YES;
+				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
+				GCC_WARN_UNUSED_FUNCTION = YES;
+				GCC_WARN_UNUSED_VARIABLE = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
+				LOCALIZATION_PREFERS_STRING_CATALOGS = YES;
+				MTL_FAST_MATH = YES;
+				SDKROOT = iphoneos;
+				DEBUG_INFORMATION_FORMAT = dwarf;
+				ENABLE_TESTABILITY = YES;
+				GCC_DYNAMIC_NO_PIC = NO;
+				GCC_OPTIMIZATION_LEVEL = 0;
+				GCC_PREPROCESSOR_DEFINITIONS = (
+				    "DEBUG=1",
+				    "$(inherited)",
+				);
+				MTL_ENABLE_DEBUG_INFO = INCLUDE_SOURCE;
+				ONLY_ACTIVE_ARCH = YES;
+				SWIFT_ACTIVE_COMPILATION_CONDITIONS = "DEBUG $(inherited)";
+				SWIFT_OPTIMIZATION_LEVEL = "-Onone";
+			};
+			name = Debug;
+		};
+		E1D3BBA94590957B0374D6E9 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				CLANG_ANALYZER_NONNULL = YES;
+				CLANG_ANALYZER_NUMBER_OBJECT_CONVERSION = YES_AGGRESSIVE;
+				CLANG_CXX_LANGUAGE_STANDARD = "gnu++20";
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				CLANG_ENABLE_OBJC_WEAK = YES;
+				CLANG_WARN_BLOCK_CAPTURE_AUTORELEASING = YES;
+				CLANG_WARN_BOOL_CONVERSION = YES;
+				CLANG_WARN_COMMA = YES;
+				CLANG_WARN_CONSTANT_CONVERSION = YES;
+				CLANG_WARN_DEPRECATED_OBJC_IMPLEMENTATIONS = YES;
+				CLANG_WARN_DIRECT_OBJC_ISA_USAGE = YES_ERROR;
+				CLANG_WARN_DOCUMENTATION_COMMENTS = YES;
+				CLANG_WARN_EMPTY_BODY = YES;
+				CLANG_WARN_ENUM_CONVERSION = YES;
+				CLANG_WARN_INFINITE_RECURSION = YES;
+				CLANG_WARN_INT_CONVERSION = YES;
+				CLANG_WARN_NON_LITERAL_NULL_CONVERSION = YES;
+				CLANG_WARN_OBJC_IMPLICIT_RETAIN_SELF = YES;
+				CLANG_WARN_OBJC_LITERAL_CONVERSION = YES;
+				CLANG_WARN_OBJC_ROOT_CLASS = YES_ERROR;
+				CLANG_WARN_QUOTED_INCLUDE_IN_FRAMEWORK_HEADER = YES;
+				CLANG_WARN_RANGE_LOOP_ANALYSIS = YES;
+				CLANG_WARN_STRICT_PROTOTYPES = YES;
+				CLANG_WARN_SUSPICIOUS_MOVE = YES;
+				CLANG_WARN_UNGUARDED_AVAILABILITY = YES_AGGRESSIVE;
+				CLANG_WARN_UNREACHABLE_CODE = YES;
+				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
+				COPY_PHASE_STRIP = NO;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				ENABLE_USER_SCRIPT_SANDBOXING = YES;
+				GCC_C_LANGUAGE_STANDARD = gnu17;
+				GCC_NO_COMMON_BLOCKS = YES;
+				GCC_WARN_64_TO_32_BIT_CONVERSION = YES;
+				GCC_WARN_ABOUT_RETURN_TYPE = YES_ERROR;
+				GCC_WARN_UNDECLARED_SELECTOR = YES;
+				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
+				GCC_WARN_UNUSED_FUNCTION = YES;
+				GCC_WARN_UNUSED_VARIABLE = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
+				LOCALIZATION_PREFERS_STRING_CATALOGS = YES;
+				MTL_FAST_MATH = YES;
+				SDKROOT = iphoneos;
+				DEBUG_INFORMATION_FORMAT = "dwarf-with-dsym";
+				ENABLE_NS_ASSERTIONS = NO;
+				SWIFT_COMPILATION_MODE = wholemodule;
+				VALIDATE_PRODUCT = YES;
+			};
+			name = Release;
+		};
+		F22D2FFCC45240A8FF5EBE4A /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				DEVELOPMENT_TEAM = "";
+				ENABLE_PREVIEWS = YES;
+				GENERATE_INFOPLIST_FILE = NO;
+				INFOPLIST_FILE = "AihuishouMulti/Resources/Info.plist";
+				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
+				LD_RUNPATH_SEARCH_PATHS = (
+				    "$(inherited)",
+				    "@executable_path/Frameworks",
+				);
+				MARKETING_VERSION = 1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = "com.example.aihuishoumulti";
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SUPPORTED_PLATFORMS = "iphoneos iphonesimulator";
+				SWIFT_EMIT_LOC_STRINGS = YES;
+				SWIFT_STRICT_CONCURRENCY = minimal;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Debug;
+		};
+		FE4F802C632EAD717BA35062 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				DEVELOPMENT_TEAM = "";
+				ENABLE_PREVIEWS = YES;
+				GENERATE_INFOPLIST_FILE = NO;
+				INFOPLIST_FILE = "AihuishouMulti/Resources/Info.plist";
+				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
+				LD_RUNPATH_SEARCH_PATHS = (
+				    "$(inherited)",
+				    "@executable_path/Frameworks",
+				);
+				MARKETING_VERSION = 1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = "com.example.aihuishoumulti";
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SUPPORTED_PLATFORMS = "iphoneos iphonesimulator";
+				SWIFT_EMIT_LOC_STRINGS = YES;
+				SWIFT_STRICT_CONCURRENCY = minimal;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Release;
+		};
+/* End XCBuildConfiguration section */
+
+/* Begin XCConfigurationList section */
+		1F4E3D13C2320EDA50221924 /* Build configuration list for PBXProject "AihuishouMulti" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				92E165A9035A603BE73D2E62 /* Debug */,
+				E1D3BBA94590957B0374D6E9 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		354589B28580510B6EC24620 /* Build configuration list for PBXNativeTarget "AihuishouMulti" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				F22D2FFCC45240A8FF5EBE4A /* Debug */,
+				FE4F802C632EAD717BA35062 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+/* End XCConfigurationList section */
+	};
+	rootObject = 46F86FAA6BBF9AC94A7E4595 /* Project object */;
+}
